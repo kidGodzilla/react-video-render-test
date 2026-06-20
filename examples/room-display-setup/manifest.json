@@ -1,0 +1,19 @@
+{
+  "$schema": "../../render/manifest.schema.json",
+  "name": "room-display-setup",
+  "root": ".",
+  "entry": "Room Display Setup.dc.html",
+  "comp": { "width": 1280, "height": 720 },
+  "duration": 26,
+  "fps": { "fast": 30, "slow": 60 },
+  "output": { "width": 1920, "height": 1080 },
+  "fonts": ["Outfit", "Hanken Grotesk", "Onest"],
+  "capture": { "seekGlobal": "__cap", "readyFlag": "__capReady" },
+  "scalingText": true,
+  "twoPass": {
+    "enabled": true,
+    "origin": { "x": 0.68, "y": 0.49 },
+    "zoomGlobal": "__zoomReal",
+    "layers": { "inner": "inner", "rail": "rail" }
+  }
+}

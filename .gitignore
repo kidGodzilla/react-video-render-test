@@ -1,0 +1,9 @@
+.DS_Store
+*.thumbnail
+*.mp4
+
+# incoming/ is the local dropzone — ignore dropped projects but keep the folder
+# (and its instructions) visible in the repo
+/incoming/*
+!/incoming/README.md
+/output

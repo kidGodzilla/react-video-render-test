@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Render pipeline project manifest",
+  "description": "The contract a normalized project must satisfy to be rendered. Produced by the normalize step, consumed by the gate and the renderers.",
+  "type": "object",
+  "required": ["name", "root", "entry", "comp", "fps", "output", "capture"],
+  "additionalProperties": true,
+  "properties": {
+    "name": { "type": "string", "description": "Project slug." },
+    "root": { "type": "string", "description": "Project dir, relative to this manifest." },
+    "entry": { "type": "string", "description": "HTML entry file within root." },
+    "comp": {
+      "type": "object", "required": ["width", "height"],
+      "description": "Authored composition size in CSS px (the renderer rasterizes at comp × SCALE).",
+      "properties": { "width": { "type": "integer" }, "height": { "type": "integer" } }
+    },
+    "duration": { "type": "number", "description": "Seconds. Informational; the live source of truth is capture.seekGlobal.duration." },
+    "fps": {
+      "type": "object", "required": ["fast", "slow"],
+      "description": "Frame-rate presets for the two render tiers.",
+      "properties": { "fast": { "type": "integer" }, "slow": { "type": "integer" } }
+    },
+    "output": {
+      "type": "object", "required": ["width", "height"],
+      "description": "Final encoded resolution. Capture (comp × SCALE) is downsampled to this.",
+      "properties": { "width": { "type": "integer" }, "height": { "type": "integer" } }
+    },
+    "fonts": { "type": "array", "items": { "type": "string" }, "description": "Font families the scene waits on (must resolve via document.fonts.ready)." },
+    "capture": {
+      "type": "object", "required": ["seekGlobal", "readyFlag"],
+      "description": "The capture contract the normalize step guarantees.",
+      "properties": {
+        "seekGlobal": { "type": "string", "description": "window global exposing { seek(seconds), duration } under ?capture." },
+        "readyFlag": { "type": "string", "description": "window boolean set true once the scene is mounted and seekable." }
+      }
+    },
+    "scalingText": { "type": "boolean", "description": "Hostility flag: the comp continuously scales text. Single-pass will show sub-pixel snap; use two-pass for a clean master." },
+    "twoPass": {
+      "type": "object",
+      "description": "Opt-in snap-free path. Requires the source to honor ?layer and expose the live zoom.",
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "origin": {
+          "type": "object", "required": ["x", "y"],
+          "description": "Zoom transform-origin as fractions of comp (must match the source).",
+          "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+        },
+        "zoomGlobal": { "type": "string", "description": "window global exposing the real per-frame zoom while the inner layer renders frozen." },
+        "layers": {
+          "type": "object", "required": ["inner", "rail"],
+          "description": "Values passed as ?layer= to render the zooming content vs the static overlay.",
+          "properties": { "inner": { "type": "string" }, "rail": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "rds-video-render",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Headless deterministic frame export for design animation",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^23.0.0"
+  }
+}

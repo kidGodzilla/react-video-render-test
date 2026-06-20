@@ -1,0 +1,11 @@
+node_modules/
+frames/
+frames_inner/
+frames_rail/
+frames_comp/
+*.mp4
+package-lock.json
+
+# one-off forensic scripts from the snap investigation (project-specific,
+# hardcoded crops/frames) — kept on disk, not committed
+diagnostics/
